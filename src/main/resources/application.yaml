@@ -1,0 +1,26 @@
+server:
+  port: 9005
+
+spring:
+  application:
+    name: learning-orchestrator-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/learning_orchestrator
+    username: root
+    password:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+
+eventuatelocal:
+  kafka:
+    bootstrap:
+      servers: localhost:9092
+
+  zookeeper:
+    connection:
+      string: localhost:2181

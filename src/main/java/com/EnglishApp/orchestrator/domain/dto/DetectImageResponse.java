@@ -5,12 +5,17 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class DetectImageResponse {
-    private String text;
-    private String language;
-    private double confidence;
+    private boolean success;
+    private String message;
+    private String sagaId;
+    private List<DetectedLabelDTO> labels;
+    private List<VocabularyDTO> vocabularies;
+    private List<Long> addedWordIds;
 }

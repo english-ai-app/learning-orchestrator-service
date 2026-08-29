@@ -115,6 +115,22 @@
 			<version>${eventuate-tram.version}</version>
 		</dependency>
 
+		<dependency>
+			<groupId>io.eventuate.tram.core</groupId>
+			<artifactId>
+				eventuate-tram-spring-events-publisher-starter
+			</artifactId>
+			<version>${eventuate-tram.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>io.eventuate.tram.core</groupId>
+			<artifactId>
+				eventuate-tram-spring-events-subscriber-starter
+			</artifactId>
+			<version>${eventuate-tram.version}</version>
+		</dependency>
+
 
 		<!-- =============================== -->
 		<!-- TEST -->

@@ -8,7 +8,8 @@ import java.io.Serializable;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-//@SourceMessage("com.viettel.bccs3.agreement.domain.message.CreateAgreementSuccess")
 @Builder
 public class DetectImageFail implements Serializable {
+    private String errorCode;
+    private String message;
 }

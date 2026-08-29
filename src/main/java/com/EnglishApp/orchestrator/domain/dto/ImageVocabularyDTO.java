@@ -2,10 +2,28 @@ package com.EnglishApp.orchestrator.domain.dto;
 
 import lombok.Data;
 
+import jakarta.validation.constraints.AssertTrue;
+import jakarta.validation.constraints.NotNull;
+
 @Data
 public class ImageVocabularyDTO {
+    @NotNull
     private Long userId;
+
     private String imageUrl;
-    private Long detectionJobId;
-    private boolean detectionCompleted;
+
+    private String imageBase64;
+
+    private String imageContentType;
+
+    private String imageFileName;
+
+    @AssertTrue(message = "imageUrl or imageBase64 is required")
+    public boolean hasImageSource() {
+        return hasText(imageUrl) || hasText(imageBase64);
+    }
+
+    private boolean hasText(String value) {
+        return value != null && !value.isBlank();
+    }
 }

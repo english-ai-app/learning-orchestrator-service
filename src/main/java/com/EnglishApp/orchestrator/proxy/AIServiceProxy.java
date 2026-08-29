@@ -10,11 +10,10 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class AIServiceProxy {
-    public final CommandEndpoint<DetectImageCommand> create = CommandEndpointBuilder
+    public final CommandEndpoint<DetectImageCommand> detectImage = CommandEndpointBuilder
             .forCommand(DetectImageCommand.class)
             .withChannel(ServiceChannel.AI_CHANNEL)
             .withReply(DetectImageSuccess.class)
             .withReply(DetectImageFail.class)
-//            .withReply(FailureMessage.class)
             .build();
 }

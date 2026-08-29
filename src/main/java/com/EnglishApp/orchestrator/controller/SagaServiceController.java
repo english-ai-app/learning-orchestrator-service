@@ -24,6 +24,12 @@ public class SagaServiceController implements SagaServiceAPIs {
 
     @Override
     public CompletableFuture<DetectImageResponse> detectImage(ImageVocabularyDTO request) {
+        log.info("saga_api_detect_image_request userId={} source={} fileName={} contentType={} base64Bytes={}",
+                request.getUserId(),
+                request.getImageUrl() == null || request.getImageUrl().isBlank() ? "base64" : "url",
+                request.getImageFileName(),
+                request.getImageContentType(),
+                request.getImageBase64() == null ? 0 : request.getImageBase64().length());
         return detectImageService.detectImage(request).orTimeout(timeout, MILLISECONDS);
     }
 }

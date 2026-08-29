@@ -2,6 +2,7 @@ package com.EnglishApp.orchestrator.api;
 
 import com.EnglishApp.orchestrator.domain.dto.DetectImageResponse;
 import com.EnglishApp.orchestrator.domain.dto.ImageVocabularyDTO;
+import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -12,8 +13,8 @@ import java.util.concurrent.CompletableFuture;
 //@Api(value = "Saga API", description = "Saga Service API")
 @RequestMapping(value = "saga")
 public interface SagaServiceAPIs {
-    @PostMapping(value = "register-mobile-product-info",
-            consumes = MediaType.APPLICATION_JSON_UTF8_VALUE,
-            produces = MediaType.APPLICATION_JSON_UTF8_VALUE)
-    CompletableFuture<DetectImageResponse> detectImage(@RequestBody ImageVocabularyDTO request);
+    @PostMapping(value = "image-vocabulary",
+            consumes = MediaType.APPLICATION_JSON_VALUE,
+            produces = MediaType.APPLICATION_JSON_VALUE)
+    CompletableFuture<DetectImageResponse> detectImage(@Valid @RequestBody ImageVocabularyDTO request);
 }

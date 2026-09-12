@@ -7,7 +7,6 @@ POST /saga/image-vocabulary
   -> ImageVocabularySaga
   -> ai-participant-service
   -> content-service
-  -> learning-service
   -> complete-learning-orchestrator event
 ```
 
@@ -17,7 +16,8 @@ POST /saga/image-vocabulary
 | --- | --- | --- | --- | --- |
 | Detect image | `ai-participant-service` | `DetectImageCommand` | `DetectImageSuccess` | `DetectImageFail` |
 | Resolve vocabulary | `content-service` | `ResolveVocabularyCommand` | `ResolveVocabularySuccess` | `ResolveVocabularyFail` |
-| Add user vocabulary | `learning-service` | `AddUserVocabularyCommand` | `AddUserVocabularySuccess` | `AddUserVocabularyFail` |
+
+`learning-service` is temporarily disabled. Re-enable the `AddUserVocabularyCommand` step only when the user chooses to save vocabulary.
 
 Completion events are published to `complete-learning-orchestrator`.
 

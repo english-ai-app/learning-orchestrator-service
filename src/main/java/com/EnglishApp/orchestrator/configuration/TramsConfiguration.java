@@ -40,7 +40,7 @@ public class TramsConfiguration {
         return new DomainEventDispatcher("learningSagaEvents-" + UUID.randomUUID(), domainEventHandlers, messageConsumer, domainEventNameMapping);
     }
 
-    @Bean
+    @Bean(initMethod = "subscribeToReplyChannel")
     public SagaManager<ImageVocabularyState> imageVocabularySagaManager(ImageVocabularySaga saga,
                                                                         SagaInstanceRepository sagaInstanceRepository,
                                                                         CommandProducer commandProducer,

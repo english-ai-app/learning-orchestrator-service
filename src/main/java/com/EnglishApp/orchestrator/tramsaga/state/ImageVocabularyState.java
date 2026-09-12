@@ -34,6 +34,8 @@ public class ImageVocabularyState {
     private String imageBase64;
     private String imageContentType;
     private String imageFileName;
+    private Long collectionId;
+    private String tempImageKey;
     private List<DetectedLabelDTO> labels = new ArrayList<>();
     private List<VocabularyDTO> vocabularies = new ArrayList<>();
     private List<Long> addedWordIds = new ArrayList<>();
@@ -46,6 +48,8 @@ public class ImageVocabularyState {
         this.imageBase64 = request.getImageBase64();
         this.imageContentType = request.getImageContentType();
         this.imageFileName = request.getImageFileName();
+        this.collectionId = request.getCollectionId();
+        this.tempImageKey = request.getTempImageKey();
     }
 
     public DetectImageCommand makeDetectImageCommand() {

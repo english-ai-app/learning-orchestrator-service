@@ -35,9 +35,10 @@ public class SagaEventHandler {
                 .success(true)
                 .message(event.getMessage())
                 .sagaId(event.getSagaId())
-                .labels(event.getLabels())
-                .vocabularies(event.getVocabularies())
-                .addedWordIds(event.getAddedWordIds())
+                .collectionId(event.getCollectionId())
+                .source(event.getSource())
+                .tempImageKey(event.getTempImageKey())
+                .items(event.getItems())
                 .build());
         sagaCompletableTable.remove(event.getActionType(), event.getSagaId());
     }

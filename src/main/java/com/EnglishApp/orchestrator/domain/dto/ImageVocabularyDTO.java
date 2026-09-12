@@ -18,6 +18,10 @@ public class ImageVocabularyDTO {
 
     private String imageFileName;
 
+    private Long collectionId;
+
+    private String tempImageKey;
+
     @AssertTrue(message = "imageUrl or imageBase64 is required")
     public boolean hasImageSource() {
         return hasText(imageUrl) || hasText(imageBase64);

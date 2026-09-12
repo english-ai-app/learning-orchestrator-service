@@ -15,7 +15,8 @@ public class DetectImageResponse {
     private boolean success;
     private String message;
     private String sagaId;
-    private List<DetectedLabelDTO> labels;
-    private List<VocabularyDTO> vocabularies;
-    private List<Long> addedWordIds;
+    private Long collectionId;
+    private String source;
+    private String tempImageKey;
+    private List<DetectedVocabularyItemDTO> items;
 }

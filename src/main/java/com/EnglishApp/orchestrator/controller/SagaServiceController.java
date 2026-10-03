@@ -3,7 +3,12 @@ package com.EnglishApp.orchestrator.controller;
 import com.EnglishApp.orchestrator.api.SagaServiceAPIs;
 import com.EnglishApp.orchestrator.domain.dto.DetectImageResponse;
 import com.EnglishApp.orchestrator.domain.dto.ImageVocabularyDTO;
+import com.EnglishApp.orchestrator.domain.dto.ManualVocabularyDTO;
+import com.EnglishApp.orchestrator.domain.dto.ManualVocabularyResponse;
 import com.EnglishApp.orchestrator.service.DetectImageService;
+import com.EnglishApp.orchestrator.service.ManualVocabularyService;
+import com.EnglishApp.orchestrator.service.ManualVocabularyMediaService;
+import org.springframework.web.multipart.MultipartFile;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -18,6 +23,8 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
 @RequiredArgsConstructor
 public class SagaServiceController implements SagaServiceAPIs {
     private final DetectImageService detectImageService;
+    private final ManualVocabularyService manualVocabularyService;
+    private final ManualVocabularyMediaService manualVocabularyMediaService;
 
     @Value("${spring.mvc.async.request-timeout:60000}")
     private int timeout;
@@ -31,5 +38,15 @@ public class SagaServiceController implements SagaServiceAPIs {
                 request.getImageContentType(),
                 request.getImageBase64() == null ? 0 : request.getImageBase64().length());
         return detectImageService.detectImage(request).orTimeout(timeout, MILLISECONDS);
+    }
+
+    @Override
+    public CompletableFuture<ManualVocabularyResponse> addManualVocabulary(ManualVocabularyDTO request) {
+        return manualVocabularyService.add(request).orTimeout(timeout, MILLISECONDS);
+    }
+
+    @Override
+    public void uploadManualVocabularyImage(Long userVocabularyId, Long userId, MultipartFile file) {
+        manualVocabularyMediaService.upload(userVocabularyId, userId, file);
     }
 }

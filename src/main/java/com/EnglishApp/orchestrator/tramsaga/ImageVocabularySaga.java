@@ -118,6 +118,7 @@ public class ImageVocabularySaga implements SimpleSaga<ImageVocabularyState> {
                 .collectionId(event.getCollectionId())
                 .source(event.getSource())
                 .tempImageKey(event.getTempImageKey())
+                .labels(event.getLabels())
                 .items(event.getItems())
                 .build());
         sagaCompletableTable.remove(event.getActionType(), event.getSagaId());
@@ -136,7 +137,7 @@ public class ImageVocabularySaga implements SimpleSaga<ImageVocabularyState> {
 
         for (int index = 0; index < sortedLabels.size(); index++) {
             DetectedLabelDTO label = sortedLabels.get(index);
-            VocabularyDTO vocabulary = findVocabulary(label, safeVocabularies, index);
+            VocabularyDTO vocabulary = findVocabulary(label, safeVocabularies);
             items.add(DetectedVocabularyItemDTO.builder()
                     .label(label.getLabel())
                     .confidence(label.getConfidence())
@@ -155,12 +156,12 @@ public class ImageVocabularySaga implements SimpleSaga<ImageVocabularyState> {
         return items;
     }
 
-    private VocabularyDTO findVocabulary(DetectedLabelDTO label, List<VocabularyDTO> vocabularies, int index) {
+    private VocabularyDTO findVocabulary(DetectedLabelDTO label, List<VocabularyDTO> vocabularies) {
         String normalizedLabel = normalize(label.getLabel());
         return vocabularies.stream()
                 .filter(vocabulary -> normalize(vocabulary.getWord()).equals(normalizedLabel))
                 .findFirst()
-                .orElse(index < vocabularies.size() ? vocabularies.get(index) : null);
+                .orElse(null);
     }
 
     private String normalize(String value) {

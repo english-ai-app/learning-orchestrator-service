@@ -18,5 +18,6 @@ public class DetectImageResponse {
     private Long collectionId;
     private String source;
     private String tempImageKey;
+    private List<DetectedLabelDTO> labels;
     private List<DetectedVocabularyItemDTO> items;
 }

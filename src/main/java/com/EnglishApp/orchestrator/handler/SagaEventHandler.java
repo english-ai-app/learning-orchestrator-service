@@ -38,6 +38,7 @@ public class SagaEventHandler {
                 .collectionId(event.getCollectionId())
                 .source(event.getSource())
                 .tempImageKey(event.getTempImageKey())
+                .labels(event.getLabels())
                 .items(event.getItems())
                 .build());
         sagaCompletableTable.remove(event.getActionType(), event.getSagaId());

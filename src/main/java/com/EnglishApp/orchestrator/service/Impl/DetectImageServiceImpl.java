@@ -5,9 +5,10 @@ import com.EnglishApp.orchestrator.domain.dto.ImageVocabularyDTO;
 import com.EnglishApp.orchestrator.domain.dto.ActionType;
 import com.EnglishApp.orchestrator.service.DetectImageService;
 import com.EnglishApp.orchestrator.tramsaga.SagaCompletableTable;
+import com.EnglishApp.orchestrator.tramsaga.ImageVocabularySaga;
 import com.EnglishApp.orchestrator.tramsaga.state.ImageVocabularyState;
 import io.eventuate.tram.sagas.orchestration.SagaInstance;
-import io.eventuate.tram.sagas.orchestration.SagaManager;
+import io.eventuate.tram.sagas.orchestration.SagaInstanceFactory;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -20,7 +21,8 @@ import java.util.concurrent.CompletableFuture;
 @Transactional
 @RequiredArgsConstructor
 public class DetectImageServiceImpl implements DetectImageService {
-    private final SagaManager<ImageVocabularyState> imageVocabularySagaManager;
+    private final ImageVocabularySaga imageVocabularySaga;
+    private final SagaInstanceFactory sagaInstanceFactory;
     private final SagaCompletableTable sagaCompletableTable;
 
     @Override
@@ -28,7 +30,7 @@ public class DetectImageServiceImpl implements DetectImageService {
         CompletableFuture<DetectImageResponse> completableFuture = new CompletableFuture<>();
         try {
             ImageVocabularyState sagaData = new ImageVocabularyState(request);
-            SagaInstance sagaInstance = imageVocabularySagaManager.create(sagaData);
+            SagaInstance sagaInstance = sagaInstanceFactory.create(imageVocabularySaga, sagaData);
             sagaCompletableTable.put(ActionType.IMAGE_VOCABULARY, sagaInstance.getId(), completableFuture);
             log.info("saga_started action={} sagaId={} userId={}",
                     ActionType.IMAGE_VOCABULARY, sagaInstance.getId(), request.getUserId());

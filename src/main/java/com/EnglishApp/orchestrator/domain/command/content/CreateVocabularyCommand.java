@@ -7,9 +7,15 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data @Builder @NoArgsConstructor @AllArgsConstructor
-public class CreateManualVocabularyCommand implements Command {
+public class CreateVocabularyCommand implements Command {
     private String wordText;
     private String meaningVi;
+    private String definition;
+    private String ipa;
+    private String partOfSpeech;
     private String exampleSentence;
     private String exampleTranslation;
+    private String exampleSentence2;
+    private String exampleTranslation2;
+    private String type;
 }

@@ -7,6 +7,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 @Data @Builder @NoArgsConstructor @AllArgsConstructor
-public class RollbackCreateManualVocabularyCommand implements Command {
+public class RollbackCreateVocabularyCommand implements Command {
     private Long wordId;
 }

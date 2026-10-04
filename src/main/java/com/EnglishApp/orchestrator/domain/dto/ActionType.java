@@ -7,7 +7,7 @@ import java.util.Arrays;
 
 public enum ActionType {
     IMAGE_VOCABULARY("IMAGE_VOCABULARY"),
-    MANUAL_VOCABULARY("MANUAL_VOCABULARY");
+    VOCABULARY("VOCABULARY");
 
     private final String code;
 

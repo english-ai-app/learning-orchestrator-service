@@ -4,4 +4,4 @@ import lombok.*;
 import java.io.Serializable;
 
 @Getter @Setter @Builder @NoArgsConstructor @AllArgsConstructor
-public class CreateManualVocabularyFail implements Serializable { private String errorCode; private String message; }
+public class CreateVocabularySuccess implements Serializable { private Long wordId; }

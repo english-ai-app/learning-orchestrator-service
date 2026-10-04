@@ -2,8 +2,8 @@ package com.EnglishApp.orchestrator.api;
 
 import com.EnglishApp.orchestrator.domain.dto.DetectImageResponse;
 import com.EnglishApp.orchestrator.domain.dto.ImageVocabularyDTO;
-import com.EnglishApp.orchestrator.domain.dto.ManualVocabularyDTO;
-import com.EnglishApp.orchestrator.domain.dto.ManualVocabularyResponse;
+import com.EnglishApp.orchestrator.domain.dto.CreateVocabularyRequest;
+import com.EnglishApp.orchestrator.domain.dto.CreateVocabularyResponse;
 import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -24,14 +24,11 @@ public interface SagaServiceAPIs {
             produces = MediaType.APPLICATION_JSON_VALUE)
     CompletableFuture<DetectImageResponse> detectImage(@Valid @RequestBody ImageVocabularyDTO request);
 
-    @PostMapping(value = "manual-vocabulary",
+    @PostMapping(value = "vocabulary",
             consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE)
-    CompletableFuture<ManualVocabularyResponse> addManualVocabulary(@Valid @RequestBody ManualVocabularyDTO request);
+    CompletableFuture<CreateVocabularyResponse> createVocabulary(@Valid @RequestBody CreateVocabularyRequest request);
 
-        @PostMapping(value = "manual-vocabulary/{userVocabularyId}/media",
-                        consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-        void uploadManualVocabularyImage(@PathVariable Long userVocabularyId,
-                                                                         @RequestParam Long userId,
-                                                                         @RequestPart("file") MultipartFile file);
+    @PostMapping(value = "vocabulary/{userVocabularyId}/media", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    void uploadVocabularyImage(@PathVariable Long userVocabularyId, @RequestParam Long userId, @RequestPart("file") MultipartFile file);
 }

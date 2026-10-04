@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class ManualVocabularyResponse {
+public class CreateVocabularyResponse {
     private boolean success;
     private Long wordId;
     private Long userVocabularyId;

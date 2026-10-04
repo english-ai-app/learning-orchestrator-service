@@ -1,6 +1,6 @@
 package com.EnglishApp.orchestrator.service.Impl;
 
-import com.EnglishApp.orchestrator.service.ManualVocabularyMediaService;
+import com.EnglishApp.orchestrator.service.VocabularyMediaService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
@@ -15,7 +15,7 @@ import java.io.IOException;
 
 @Service
 @RequiredArgsConstructor
-public class ManualVocabularyMediaServiceImpl implements ManualVocabularyMediaService {
+public class VocabularyMediaServiceImpl implements VocabularyMediaService {
     private final RestClient.Builder restClientBuilder;
 
     @Value("${learning-service.base-url:http://localhost:9008}")

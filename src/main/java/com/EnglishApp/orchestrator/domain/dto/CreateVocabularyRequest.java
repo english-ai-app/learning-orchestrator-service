@@ -10,12 +10,18 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class ManualVocabularyDTO {
+public class CreateVocabularyRequest {
     private Long userId;
     @NotBlank private String wordText;
-    @NotBlank private String meaningVi;
+    private String meaningVi;
+    private String definition;
+    private String ipa;
+    private String partOfSpeech;
     private String exampleSentence;
     private String exampleTranslation;
+    private String exampleSentence2;
+    private String exampleTranslation2;
+    private String type;
     private String source;
     private Long collectionId;
 }

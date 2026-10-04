@@ -3,11 +3,11 @@ package com.EnglishApp.orchestrator.controller;
 import com.EnglishApp.orchestrator.api.SagaServiceAPIs;
 import com.EnglishApp.orchestrator.domain.dto.DetectImageResponse;
 import com.EnglishApp.orchestrator.domain.dto.ImageVocabularyDTO;
-import com.EnglishApp.orchestrator.domain.dto.ManualVocabularyDTO;
-import com.EnglishApp.orchestrator.domain.dto.ManualVocabularyResponse;
+import com.EnglishApp.orchestrator.domain.dto.CreateVocabularyRequest;
+import com.EnglishApp.orchestrator.domain.dto.CreateVocabularyResponse;
 import com.EnglishApp.orchestrator.service.DetectImageService;
-import com.EnglishApp.orchestrator.service.ManualVocabularyService;
-import com.EnglishApp.orchestrator.service.ManualVocabularyMediaService;
+import com.EnglishApp.orchestrator.service.VocabularyCreationService;
+import com.EnglishApp.orchestrator.service.VocabularyMediaService;
 import org.springframework.web.multipart.MultipartFile;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -23,8 +23,8 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
 @RequiredArgsConstructor
 public class SagaServiceController implements SagaServiceAPIs {
     private final DetectImageService detectImageService;
-    private final ManualVocabularyService manualVocabularyService;
-    private final ManualVocabularyMediaService manualVocabularyMediaService;
+    private final VocabularyCreationService vocabularyCreationService;
+    private final VocabularyMediaService vocabularyMediaService;
 
     @Value("${spring.mvc.async.request-timeout:60000}")
     private int timeout;
@@ -41,12 +41,12 @@ public class SagaServiceController implements SagaServiceAPIs {
     }
 
     @Override
-    public CompletableFuture<ManualVocabularyResponse> addManualVocabulary(ManualVocabularyDTO request) {
-        return manualVocabularyService.add(request).orTimeout(timeout, MILLISECONDS);
+    public CompletableFuture<CreateVocabularyResponse> createVocabulary(CreateVocabularyRequest request) {
+        return vocabularyCreationService.create(request).orTimeout(timeout, MILLISECONDS);
     }
 
     @Override
-    public void uploadManualVocabularyImage(Long userVocabularyId, Long userId, MultipartFile file) {
-        manualVocabularyMediaService.upload(userVocabularyId, userId, file);
+    public void uploadVocabularyImage(Long userVocabularyId, Long userId, MultipartFile file) {
+        vocabularyMediaService.upload(userVocabularyId, userId, file);
     }
 }

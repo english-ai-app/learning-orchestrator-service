@@ -2,6 +2,7 @@ package com.EnglishApp.orchestrator.tramsaga;
 
 import com.EnglishApp.orchestrator.proxy.VocabularyContentProxy;
 import com.EnglishApp.orchestrator.proxy.VocabularyLearningProxy;
+import com.EnglishApp.orchestrator.proxy.AIServiceProxy;
 import com.EnglishApp.orchestrator.domain.dto.ActionType;
 import com.EnglishApp.orchestrator.domain.dto.CreateVocabularyResponse;
 import com.EnglishApp.orchestrator.tramsaga.state.VocabularyCreationState;
@@ -13,16 +14,22 @@ import com.EnglishApp.orchestrator.domain.message.content.CreateVocabularyFail;
 import com.EnglishApp.orchestrator.domain.message.content.CreateVocabularySuccess;
 import com.EnglishApp.orchestrator.domain.message.learning.CreateUserVocabularyFail;
 import com.EnglishApp.orchestrator.domain.message.learning.CreateUserVocabularySuccess;
+import com.EnglishApp.orchestrator.domain.message.AI.GenerateDictionaryMeaningFail;
+import com.EnglishApp.orchestrator.domain.message.AI.GenerateDictionaryMeaningSuccess;
 
 @Component
 public class VocabularyCreationSaga implements SimpleSaga<VocabularyCreationState> {
     private final SagaDefinition<VocabularyCreationState> definition;
     private final SagaCompletableTable completableTable;
 
-    public VocabularyCreationSaga(VocabularyContentProxy content, VocabularyLearningProxy learning,
+    public VocabularyCreationSaga(AIServiceProxy ai, VocabularyContentProxy content, VocabularyLearningProxy learning,
                                 SagaCompletableTable completableTable) {
         this.completableTable = completableTable;
         definition = step()
+                .invokeParticipant(ai.generateDictionaryMeaning, VocabularyCreationState::makeGenerateDictionaryMeaningCommand)
+                .onReply(GenerateDictionaryMeaningSuccess.class, VocabularyCreationState::onDictionaryMeaningGenerated)
+                .onReply(GenerateDictionaryMeaningFail.class, VocabularyCreationState::onDictionaryMeaningGenerationFailed)
+                .step()
                 .invokeParticipant(content.create, VocabularyCreationState::makeContentCommand)
                 .onReply(CreateVocabularySuccess.class, VocabularyCreationState::contentSuccess)
                 .onReply(CreateVocabularyFail.class, VocabularyCreationState::contentFailure)

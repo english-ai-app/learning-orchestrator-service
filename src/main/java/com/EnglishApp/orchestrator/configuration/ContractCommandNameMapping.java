@@ -1,6 +1,7 @@
 package com.EnglishApp.orchestrator.configuration;
 
 import com.EnglishApp.orchestrator.domain.command.AI.DetectImageCommand;
+import com.EnglishApp.orchestrator.domain.command.AI.GenerateDictionaryMeaningCommand;
 import com.EnglishApp.orchestrator.domain.command.content.ResolveVocabularyCommand;
 import com.EnglishApp.orchestrator.domain.command.content.RollbackResolveVocabularyCommand;
 import com.EnglishApp.orchestrator.domain.command.learning.AddUserVocabularyCommand;
@@ -13,6 +14,7 @@ import java.util.Map;
 public class ContractCommandNameMapping implements CommandNameMapping {
     private final Map<String, String> commandClasses = Map.of(
             DetectImageCommand.class.getSimpleName(), DetectImageCommand.class.getName(),
+            GenerateDictionaryMeaningCommand.class.getSimpleName(), GenerateDictionaryMeaningCommand.class.getName(),
             ResolveVocabularyCommand.class.getSimpleName(), ResolveVocabularyCommand.class.getName(),
             RollbackResolveVocabularyCommand.class.getSimpleName(), RollbackResolveVocabularyCommand.class.getName(),
             AddUserVocabularyCommand.class.getSimpleName(), AddUserVocabularyCommand.class.getName(),

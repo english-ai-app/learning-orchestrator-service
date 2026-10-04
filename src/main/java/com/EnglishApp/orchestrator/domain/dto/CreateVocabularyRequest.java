@@ -18,6 +18,7 @@ public class CreateVocabularyRequest {
     @NotBlank private String wordText;
     private String meaningVi;
     private String definition;
+    private String dictionaryDefinition;
     private String ipa;
     private String partOfSpeech;
     private String audioUrl;

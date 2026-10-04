@@ -2,6 +2,7 @@ package com.EnglishApp.orchestrator.tramsaga.state;
 
 import com.EnglishApp.orchestrator.domain.command.content.CreateVocabularyCommand;
 import com.EnglishApp.orchestrator.domain.command.content.RollbackCreateVocabularyCommand;
+import com.EnglishApp.orchestrator.domain.command.AI.GenerateDictionaryMeaningCommand;
 import com.EnglishApp.orchestrator.domain.command.learning.CreateUserVocabularyCommand;
 import com.EnglishApp.orchestrator.domain.command.learning.RollbackCreateUserVocabularyCommand;
 import com.EnglishApp.orchestrator.domain.dto.CreateVocabularyRequest;
@@ -9,22 +10,27 @@ import com.EnglishApp.orchestrator.domain.dto.ActionUserDTO;
 import com.EnglishApp.orchestrator.domain.dto.VocabularyExampleInput;
 import com.EnglishApp.orchestrator.domain.message.content.CreateVocabularyFail;
 import com.EnglishApp.orchestrator.domain.message.content.CreateVocabularySuccess;
+import com.EnglishApp.orchestrator.domain.message.AI.GenerateDictionaryMeaningFail;
+import com.EnglishApp.orchestrator.domain.message.AI.GenerateDictionaryMeaningSuccess;
 import com.EnglishApp.orchestrator.domain.message.learning.CreateUserVocabularyFail;
 import com.EnglishApp.orchestrator.domain.message.learning.CreateUserVocabularySuccess;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.List;
 
 @Getter
 @Setter
+@Slf4j
 @NoArgsConstructor
 public class VocabularyCreationState {
     private Long userId;
     private String wordText;
     private String meaningVi;
     private String definition;
+    private String dictionaryDefinition;
     private String ipa;
     private String partOfSpeech;
     private String audioUrl;
@@ -42,6 +48,7 @@ public class VocabularyCreationState {
         wordText = request.getWordText();
         meaningVi = request.getMeaningVi();
         definition = request.getDefinition();
+        dictionaryDefinition = request.getDictionaryDefinition();
         ipa = request.getIpa();
         partOfSpeech = request.getPartOfSpeech();
         audioUrl = request.getAudioUrl();
@@ -49,6 +56,30 @@ public class VocabularyCreationState {
         source = request.getSource();
         actionUser = request.getActionUser();
         collectionId = request.getCollectionId();
+    }
+
+    public GenerateDictionaryMeaningCommand makeGenerateDictionaryMeaningCommand() {
+        return GenerateDictionaryMeaningCommand.builder()
+                .source(source)
+                .word(wordText)
+                .partOfSpeech(partOfSpeech)
+                .dictionaryDefinition(dictionaryDefinition)
+                .meaningVi(meaningVi)
+                .build();
+    }
+
+    public void onDictionaryMeaningGenerated(GenerateDictionaryMeaningSuccess reply) {
+        if (reply == null || reply.getMeaningVi() == null || reply.getMeaningVi().isBlank()) {
+            throw new IllegalStateException("AI service returned an empty contextual meaning");
+        }
+        log.info("meaning content: {}", reply.getMeaningVi());
+        meaningVi = reply.getMeaningVi();
+    }
+
+    public void onDictionaryMeaningGenerationFailed(GenerateDictionaryMeaningFail reply) {
+        errorCode = reply.getErrorCode();
+        errorMessage = reply.getMessage();
+        throw new IllegalStateException(errorMessage);
     }
 
     public CreateVocabularyCommand makeContentCommand() {

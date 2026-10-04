@@ -1,7 +1,9 @@
 package com.EnglishApp.orchestrator.configuration;
 
 import com.EnglishApp.orchestrator.tramsaga.ImageVocabularySaga;
+import com.EnglishApp.orchestrator.tramsaga.VocabularyCreationSaga;
 import com.EnglishApp.orchestrator.tramsaga.state.ImageVocabularyState;
+import com.EnglishApp.orchestrator.tramsaga.state.VocabularyCreationState;
 import io.eventuate.tram.commands.common.CommandNameMapping;
 import io.eventuate.tram.consumer.common.DuplicateMessageDetector;
 import io.eventuate.tram.consumer.common.NoopDuplicateMessageDetector;
@@ -47,6 +49,23 @@ public class TramsConfiguration {
                                                                         MessageConsumer messageConsumer,
                                                                         SagaLockManager sagaLockManager,
                                                                         SagaCommandProducer sagaCommandProducer) {
+        return new SagaManagerImpl<>(
+                saga,
+                sagaInstanceRepository,
+                commandProducer,
+                messageConsumer,
+                sagaLockManager,
+                sagaCommandProducer
+        );
+    }
+
+    @Bean(initMethod = "subscribeToReplyChannel")
+    public SagaManager<VocabularyCreationState> vocabularyCreationSagaManager(VocabularyCreationSaga saga,
+                                                                              SagaInstanceRepository sagaInstanceRepository,
+                                                                              CommandProducer commandProducer,
+                                                                              MessageConsumer messageConsumer,
+                                                                              SagaLockManager sagaLockManager,
+                                                                              SagaCommandProducer sagaCommandProducer) {
         return new SagaManagerImpl<>(
                 saga,
                 sagaInstanceRepository,

@@ -8,11 +8,9 @@ import com.EnglishApp.orchestrator.domain.dto.CreateVocabularyRequest;
 import com.EnglishApp.orchestrator.domain.dto.CreateVocabularyResponse;
 import com.EnglishApp.orchestrator.service.DetectImageService;
 import com.EnglishApp.orchestrator.service.VocabularyCreationService;
-import com.EnglishApp.orchestrator.service.VocabularyMediaService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.http.HttpStatus;
-import org.springframework.web.multipart.MultipartFile;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -30,7 +28,6 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
 public class SagaServiceController implements SagaServiceAPIs {
     private final DetectImageService detectImageService;
     private final VocabularyCreationService vocabularyCreationService;
-    private final VocabularyMediaService vocabularyMediaService;
     private final ObjectMapper objectMapper;
 
     @Value("${spring.mvc.async.request-timeout:60000}")
@@ -67,8 +64,4 @@ public class SagaServiceController implements SagaServiceAPIs {
         }
     }
 
-    @Override
-    public void uploadVocabularyImage(Long userVocabularyId, Long userId, MultipartFile file) {
-        vocabularyMediaService.upload(userVocabularyId, userId, file);
-    }
 }

@@ -17,13 +17,11 @@ import com.EnglishApp.orchestrator.domain.message.learning.CreateUserVocabularyS
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.extern.slf4j.Slf4j;
 
 import java.util.List;
 
 @Getter
 @Setter
-@Slf4j
 @NoArgsConstructor
 public class VocabularyCreationState {
     private Long userId;
@@ -34,6 +32,7 @@ public class VocabularyCreationState {
     private String ipa;
     private String partOfSpeech;
     private String audioUrl;
+    private String imageUrl;
     private List<VocabularyExampleInput> exampleSentences;
     private String source;
     private ActionUserDTO actionUser;
@@ -52,6 +51,7 @@ public class VocabularyCreationState {
         ipa = request.getIpa();
         partOfSpeech = request.getPartOfSpeech();
         audioUrl = request.getAudioUrl();
+        imageUrl = request.getImageUrl();
         exampleSentences = request.getExampleSentences();
         source = request.getSource();
         actionUser = request.getActionUser();
@@ -65,6 +65,8 @@ public class VocabularyCreationState {
                 .partOfSpeech(partOfSpeech)
                 .dictionaryDefinition(dictionaryDefinition)
                 .meaningVi(meaningVi)
+                .definition(definition)
+                .exampleSentences(exampleSentences)
                 .build();
     }
 
@@ -72,8 +74,16 @@ public class VocabularyCreationState {
         if (reply == null || reply.getMeaningVi() == null || reply.getMeaningVi().isBlank()) {
             throw new IllegalStateException("AI service returned an empty contextual meaning");
         }
-        log.info("meaning content: {}", reply.getMeaningVi());
         meaningVi = reply.getMeaningVi();
+        if (reply.getDefinition() != null && !reply.getDefinition().isBlank()) {
+            definition = reply.getDefinition();
+        }
+        if (reply.getPartOfSpeech() != null && !reply.getPartOfSpeech().isBlank()) {
+            partOfSpeech = reply.getPartOfSpeech();
+        }
+        if (reply.getExampleSentences() != null && !reply.getExampleSentences().isEmpty()) {
+            exampleSentences = reply.getExampleSentences();
+        }
     }
 
     public void onDictionaryMeaningGenerationFailed(GenerateDictionaryMeaningFail reply) {
@@ -101,7 +111,8 @@ public class VocabularyCreationState {
     }
 
     public CreateUserVocabularyCommand makeLearningCommand() {
-        return CreateUserVocabularyCommand.builder().userId(userId).wordId(wordId).collectionId(collectionId).source(source).build();
+        return CreateUserVocabularyCommand.builder().userId(userId).wordId(wordId).collectionId(collectionId)
+                .source(source).imageUrl(imageUrl).build();
     }
 
     public RollbackCreateUserVocabularyCommand rollbackLearning() {

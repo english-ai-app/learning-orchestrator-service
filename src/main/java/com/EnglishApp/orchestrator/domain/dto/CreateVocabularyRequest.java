@@ -22,6 +22,7 @@ public class CreateVocabularyRequest {
     private String ipa;
     private String partOfSpeech;
     private String audioUrl;
+    private String imageUrl;
     @NotNull
     private List<VocabularyExampleInput> exampleSentences;
     @NotBlank

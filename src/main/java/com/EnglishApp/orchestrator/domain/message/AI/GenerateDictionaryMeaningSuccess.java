@@ -1,5 +1,6 @@
 package com.EnglishApp.orchestrator.domain.message.AI;
 
+import com.EnglishApp.orchestrator.domain.dto.VocabularyExampleInput;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -7,6 +8,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.io.Serializable;
+import java.util.List;
 
 @Getter
 @Setter
@@ -15,4 +17,7 @@ import java.io.Serializable;
 @Builder
 public class GenerateDictionaryMeaningSuccess implements Serializable {
     private String meaningVi;
+    private String definition;
+    private String partOfSpeech;
+    private List<VocabularyExampleInput> exampleSentences;
 }

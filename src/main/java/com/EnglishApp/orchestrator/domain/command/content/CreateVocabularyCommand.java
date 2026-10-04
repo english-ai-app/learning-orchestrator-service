@@ -1,10 +1,14 @@
 package com.EnglishApp.orchestrator.domain.command.content;
 
+import com.EnglishApp.orchestrator.domain.dto.VocabularyExampleInput;
+import com.EnglishApp.orchestrator.domain.dto.ActionUserDTO;
 import io.eventuate.tram.commands.common.Command;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.util.List;
 
 @Data @Builder @NoArgsConstructor @AllArgsConstructor
 public class CreateVocabularyCommand implements Command {
@@ -13,9 +17,8 @@ public class CreateVocabularyCommand implements Command {
     private String definition;
     private String ipa;
     private String partOfSpeech;
-    private String exampleSentence;
-    private String exampleTranslation;
-    private String exampleSentence2;
-    private String exampleTranslation2;
-    private String type;
+    private String audioUrl;
+    private List<VocabularyExampleInput> exampleSentences;
+    private String source;
+    private ActionUserDTO actionUser;
 }

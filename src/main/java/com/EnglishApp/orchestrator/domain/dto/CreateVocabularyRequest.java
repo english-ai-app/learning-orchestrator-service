@@ -1,10 +1,13 @@
 package com.EnglishApp.orchestrator.domain.dto;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.util.List;
 
 @Data
 @Builder
@@ -17,11 +20,11 @@ public class CreateVocabularyRequest {
     private String definition;
     private String ipa;
     private String partOfSpeech;
-    private String exampleSentence;
-    private String exampleTranslation;
-    private String exampleSentence2;
-    private String exampleTranslation2;
-    private String type;
+    private String audioUrl;
+    @NotNull
+    private List<VocabularyExampleInput> exampleSentences;
+    @NotBlank
     private String source;
     private Long collectionId;
+    private ActionUserDTO actionUser;
 }

@@ -5,6 +5,8 @@ import com.EnglishApp.orchestrator.domain.command.content.RollbackCreateVocabula
 import com.EnglishApp.orchestrator.domain.command.learning.CreateUserVocabularyCommand;
 import com.EnglishApp.orchestrator.domain.command.learning.RollbackCreateUserVocabularyCommand;
 import com.EnglishApp.orchestrator.domain.dto.CreateVocabularyRequest;
+import com.EnglishApp.orchestrator.domain.dto.ActionUserDTO;
+import com.EnglishApp.orchestrator.domain.dto.VocabularyExampleInput;
 import com.EnglishApp.orchestrator.domain.message.content.CreateVocabularyFail;
 import com.EnglishApp.orchestrator.domain.message.content.CreateVocabularySuccess;
 import com.EnglishApp.orchestrator.domain.message.learning.CreateUserVocabularyFail;
@@ -12,6 +14,8 @@ import com.EnglishApp.orchestrator.domain.message.learning.CreateUserVocabularyS
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
+import java.util.List;
 
 @Getter
 @Setter
@@ -23,12 +27,10 @@ public class VocabularyCreationState {
     private String definition;
     private String ipa;
     private String partOfSpeech;
-    private String exampleSentence;
-    private String exampleTranslation;
-    private String exampleSentence2;
-    private String exampleTranslation2;
-    private String type;
+    private String audioUrl;
+    private List<VocabularyExampleInput> exampleSentences;
     private String source;
+    private ActionUserDTO actionUser;
     private Long collectionId;
     private Long wordId;
     private Long userVocabularyId;
@@ -42,14 +44,10 @@ public class VocabularyCreationState {
         definition = request.getDefinition();
         ipa = request.getIpa();
         partOfSpeech = request.getPartOfSpeech();
-        exampleSentence = request.getExampleSentence();
-        exampleTranslation = request.getExampleTranslation();
-        exampleSentence2 = request.getExampleSentence2();
-        exampleTranslation2 = request.getExampleTranslation2();
-        type = request.getType();
-        source = request.getSource() == null
-                ? ("DICTIONARY".equalsIgnoreCase(type) ? "DICTIONARY" : "MANUAL")
-                : request.getSource();
+        audioUrl = request.getAudioUrl();
+        exampleSentences = request.getExampleSentences();
+        source = request.getSource();
+        actionUser = request.getActionUser();
         collectionId = request.getCollectionId();
     }
 
@@ -60,11 +58,10 @@ public class VocabularyCreationState {
                 .definition(definition)
                 .ipa(ipa)
                 .partOfSpeech(partOfSpeech)
-                .exampleSentence(exampleSentence)
-                .exampleTranslation(exampleTranslation)
-                .exampleSentence2(exampleSentence2)
-                .exampleTranslation2(exampleTranslation2)
-                .type(type)
+                .audioUrl(audioUrl)
+                .exampleSentences(exampleSentences)
+                .source(source)
+                .actionUser(actionUser)
                 .build();
     }
 

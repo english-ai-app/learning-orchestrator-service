@@ -8,6 +8,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -27,7 +28,10 @@ public interface SagaServiceAPIs {
     @PostMapping(value = "vocabulary",
             consumes = MediaType.APPLICATION_JSON_VALUE,
             produces = MediaType.APPLICATION_JSON_VALUE)
-    CompletableFuture<CreateVocabularyResponse> createVocabulary(@Valid @RequestBody CreateVocabularyRequest request);
+    CompletableFuture<CreateVocabularyResponse> createVocabulary(
+            @Valid @RequestBody CreateVocabularyRequest request,
+            @RequestHeader("X-Action-User") String actionUserHeader
+    );
 
     @PostMapping(value = "vocabulary/{userVocabularyId}/media", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     void uploadVocabularyImage(@PathVariable Long userVocabularyId, @RequestParam Long userId, @RequestPart("file") MultipartFile file);

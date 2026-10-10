@@ -27,6 +27,7 @@ public class CreateVocabularyRequest {
     private List<VocabularyExampleInput> exampleSentences;
     @NotBlank
     private String source;
+    @NotNull(message = "collectionId is required")
     private Long collectionId;
     private ActionUserDTO actionUser;
 }

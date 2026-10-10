@@ -10,11 +10,13 @@ import com.EnglishApp.orchestrator.service.DetectImageService;
 import com.EnglishApp.orchestrator.service.VocabularyCreationService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -45,7 +47,10 @@ public class SagaServiceController implements SagaServiceAPIs {
     }
 
     @Override
-    public CompletableFuture<CreateVocabularyResponse> createVocabulary(CreateVocabularyRequest request, @RequestHeader("X-Action-User") String actionUserHeader) {
+    public CompletableFuture<CreateVocabularyResponse> createVocabulary(
+            @Valid @RequestBody CreateVocabularyRequest request,
+            @RequestHeader("X-Action-User") String actionUserHeader
+    ) {
         ActionUserDTO actionUser = parseActionUser(actionUserHeader);
         request.setActionUser(actionUser);
         request.setUserId(actionUser.id());

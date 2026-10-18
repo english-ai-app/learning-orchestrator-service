@@ -5,6 +5,10 @@ spring:
   application:
     name: learning-orchestrator-service
 
+  mvc:
+    async:
+      request-timeout: 30000
+
   datasource:
     url: jdbc:mysql://localhost:3306/learning_orchestrator
     username: root
@@ -40,3 +44,7 @@ eventuate:
           enable.auto.commit: true
   database:
     schema: learning_orchestrator
+
+orchestrator:
+  saga:
+    response-timeout: 30000

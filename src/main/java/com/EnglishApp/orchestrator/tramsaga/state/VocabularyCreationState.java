@@ -1,5 +1,6 @@
 package com.EnglishApp.orchestrator.tramsaga.state;
 
+import com.EnglishApp.orchestrator.common.DataUtil;
 import com.EnglishApp.orchestrator.domain.command.content.CreateVocabularyCommand;
 import com.EnglishApp.orchestrator.domain.command.content.RollbackCreateVocabularyCommand;
 import com.EnglishApp.orchestrator.domain.command.AI.GenerateDictionaryMeaningCommand;
@@ -17,12 +18,14 @@ import com.EnglishApp.orchestrator.domain.message.learning.CreateUserVocabularyS
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.List;
 
 @Getter
 @Setter
 @NoArgsConstructor
+@Slf4j
 public class VocabularyCreationState {
     private Long userId;
     private String wordText;
@@ -72,6 +75,7 @@ public class VocabularyCreationState {
 
     public void onDictionaryMeaningGenerated(GenerateDictionaryMeaningSuccess reply) {
         if (reply == null || reply.getMeaningVi() == null || reply.getMeaningVi().isBlank()) {
+            log.error("AI success reply is missing contextual meaning source={}", source);
             throw new IllegalStateException("AI service returned an empty contextual meaning");
         }
         meaningVi = reply.getMeaningVi();
@@ -84,15 +88,26 @@ public class VocabularyCreationState {
         if (reply.getExampleSentences() != null && !reply.getExampleSentences().isEmpty()) {
             exampleSentences = reply.getExampleSentences();
         }
+        log.info("AI success reply accepted source={} hasDefinition={} exampleCount={}",
+                source, definition != null && !definition.isBlank(),
+                exampleSentences == null ? 0 : exampleSentences.size());
     }
 
     public void onDictionaryMeaningGenerationFailed(GenerateDictionaryMeaningFail reply) {
-        errorCode = reply.getErrorCode();
-        errorMessage = reply.getMessage();
+        if (reply == null) {
+            errorCode = "AI_DICTIONARY_MEANING_FAILED";
+            errorMessage = "AI service returned an empty failure reply";
+        } else {
+            errorCode = DataUtil.emptyToDefault(reply.getErrorCode(), "AI_DICTIONARY_MEANING_FAILED");
+            errorMessage = DataUtil.emptyToDefault(reply.getMessage(), "AI service could not generate vocabulary meaning");
+        }
+        log.error("AI participant failed source={} errorCode={} errorMessage={}", source, errorCode, errorMessage);
         throw new IllegalStateException(errorMessage);
     }
 
     public CreateVocabularyCommand makeContentCommand() {
+        log.info("Dispatching create-vocabulary command source={} exampleCount={}",
+                source, exampleSentences == null ? 0 : exampleSentences.size());
         return CreateVocabularyCommand.builder()
                 .wordText(wordText)
                 .meaningVi(meaningVi)
@@ -111,6 +126,8 @@ public class VocabularyCreationState {
     }
 
     public CreateUserVocabularyCommand makeLearningCommand() {
+        log.info("Dispatching create-user-vocabulary command source={} userId={} wordId={} collectionId={}",
+                source, userId, wordId, collectionId);
         return CreateUserVocabularyCommand.builder().userId(userId).wordId(wordId).collectionId(collectionId)
                 .source(source).imageUrl(imageUrl).build();
     }
@@ -120,22 +137,51 @@ public class VocabularyCreationState {
     }
 
     public void contentSuccess(CreateVocabularySuccess reply) {
+        if (reply == null || reply.getWordId() == null) {
+            errorCode = "CONTENT_CREATE_VOCABULARY_INVALID_REPLY";
+            errorMessage = "Content service returned success without a word ID";
+            log.error("Content success reply is invalid source={}", source);
+            throw new IllegalStateException(errorMessage);
+        }
         wordId = reply.getWordId();
+        log.info("Content participant succeeded source={} wordId={}", source, wordId);
     }
 
     public void contentFailure(CreateVocabularyFail reply) {
-        errorCode = reply.getErrorCode();
-        errorMessage = reply.getMessage();
+        if (reply == null) {
+            errorCode = "CONTENT_CREATE_VOCABULARY_FAILED";
+            errorMessage = "Content service returned an empty failure reply";
+        } else {
+            errorCode = DataUtil.emptyToDefault(reply.getErrorCode(), "CONTENT_CREATE_VOCABULARY_FAILED");
+            errorMessage = DataUtil.emptyToDefault(reply.getMessage(), "Content service could not create vocabulary");
+        }
+        log.error("Content participant failed source={} errorCode={} errorMessage={}",
+                source, errorCode, errorMessage);
         throw new IllegalStateException(errorMessage);
     }
 
     public void learningSuccess(CreateUserVocabularySuccess reply) {
+        if (reply == null || reply.getUserVocabularyId() == null) {
+            errorCode = "LEARNING_CREATE_USER_VOCABULARY_INVALID_REPLY";
+            errorMessage = "Learning service returned success without a user vocabulary ID";
+            log.error("Learning success reply is invalid source={} wordId={}", source, wordId);
+            throw new IllegalStateException(errorMessage);
+        }
         userVocabularyId = reply.getUserVocabularyId();
+        log.info("Learning participant succeeded source={} wordId={} userVocabularyId={}",
+                source, wordId, userVocabularyId);
     }
 
     public void learningFailure(CreateUserVocabularyFail reply) {
-        errorCode = reply.getErrorCode();
-        errorMessage = reply.getMessage();
+        if (reply == null) {
+            errorCode = "LEARNING_CREATE_USER_VOCABULARY_FAILED";
+            errorMessage = "Learning service returned an empty failure reply";
+        } else {
+            errorCode = DataUtil.emptyToDefault(reply.getErrorCode(), "LEARNING_CREATE_USER_VOCABULARY_FAILED");
+            errorMessage = DataUtil.emptyToDefault(reply.getMessage(), "Learning service could not save user vocabulary");
+        }
+        log.error("Learning participant failed source={} wordId={} errorCode={} errorMessage={}",
+                source, wordId, errorCode, errorMessage);
         throw new IllegalStateException(errorMessage);
     }
 }

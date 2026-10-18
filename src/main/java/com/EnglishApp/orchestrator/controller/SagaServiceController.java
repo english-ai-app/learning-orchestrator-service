@@ -32,7 +32,7 @@ public class SagaServiceController implements SagaServiceAPIs {
     private final VocabularyCreationService vocabularyCreationService;
     private final ObjectMapper objectMapper;
 
-    @Value("${spring.mvc.async.request-timeout:60000}")
+    @Value("${orchestrator.saga.response-timeout:30000}")
     private int timeout;
 
     @Override

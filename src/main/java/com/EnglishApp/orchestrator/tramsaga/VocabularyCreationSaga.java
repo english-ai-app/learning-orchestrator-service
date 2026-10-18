@@ -8,6 +8,7 @@ import com.EnglishApp.orchestrator.domain.dto.CreateVocabularyResponse;
 import com.EnglishApp.orchestrator.tramsaga.state.VocabularyCreationState;
 import io.eventuate.tram.sagas.orchestration.SagaDefinition;
 import io.eventuate.tram.sagas.simpledsl.SimpleSaga;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import com.EnglishApp.orchestrator.domain.message.content.CreateVocabularyFail;
@@ -18,6 +19,7 @@ import com.EnglishApp.orchestrator.domain.message.AI.GenerateDictionaryMeaningFa
 import com.EnglishApp.orchestrator.domain.message.AI.GenerateDictionaryMeaningSuccess;
 
 @Component
+@Slf4j
 public class VocabularyCreationSaga implements SimpleSaga<VocabularyCreationState> {
     private final SagaDefinition<VocabularyCreationState> definition;
     private final SagaCompletableTable completableTable;
@@ -49,12 +51,16 @@ public class VocabularyCreationSaga implements SimpleSaga<VocabularyCreationStat
 
     @Override
     public void onSagaCompletedSuccessfully(String sagaId, VocabularyCreationState state) {
+        log.info("Vocabulary creation saga completed sagaId={} wordId={} userVocabularyId={}",
+                sagaId, state.getWordId(), state.getUserVocabularyId());
         complete(sagaId, CreateVocabularyResponse.builder().success(true).wordId(state.getWordId())
                 .userVocabularyId(state.getUserVocabularyId()).message("Vocabulary added").build());
     }
 
     @Override
     public void onSagaRolledBack(String sagaId, VocabularyCreationState state) {
+        log.error("Vocabulary creation saga rolled back sagaId={} errorCode={} errorMessage={}",
+                sagaId, state.getErrorCode(), state.getErrorMessage());
         completeExceptionally(sagaId, new IllegalStateException(
                 state.getErrorMessage() == null ? "Vocabulary could not be added" : state.getErrorMessage()));
     }

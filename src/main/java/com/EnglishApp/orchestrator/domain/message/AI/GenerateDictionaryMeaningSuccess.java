@@ -20,4 +20,6 @@ public class GenerateDictionaryMeaningSuccess implements Serializable {
     private String definition;
     private String partOfSpeech;
     private List<VocabularyExampleInput> exampleSentences;
+    private String distractorWords;
+    private String synonyms;
 }

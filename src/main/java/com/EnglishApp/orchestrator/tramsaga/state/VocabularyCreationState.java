@@ -35,6 +35,8 @@ public class VocabularyCreationState {
     private String ipa;
     private String partOfSpeech;
     private String audioUrl;
+    private String distractorWords;
+    private String synonyms;
     private String imageUrl;
     private List<VocabularyExampleInput> exampleSentences;
     private String source;
@@ -88,6 +90,8 @@ public class VocabularyCreationState {
         if (reply.getExampleSentences() != null && !reply.getExampleSentences().isEmpty()) {
             exampleSentences = reply.getExampleSentences();
         }
+        distractorWords = reply.getDistractorWords();
+        synonyms = reply.getSynonyms();
         log.info("AI success reply accepted source={} hasDefinition={} exampleCount={}",
                 source, definition != null && !definition.isBlank(),
                 exampleSentences == null ? 0 : exampleSentences.size());
@@ -115,6 +119,8 @@ public class VocabularyCreationState {
                 .ipa(ipa)
                 .partOfSpeech(partOfSpeech)
                 .audioUrl(audioUrl)
+                .distractorWords(distractorWords)
+                .synonyms(synonyms)
                 .exampleSentences(exampleSentences)
                 .source(source)
                 .actionUser(actionUser)

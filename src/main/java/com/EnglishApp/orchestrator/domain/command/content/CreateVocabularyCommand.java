@@ -17,8 +17,11 @@ public class CreateVocabularyCommand implements Command {
     private String definition;
     private String ipa;
     private String partOfSpeech;
+    private String wordForm;
+    private String wordFormType;
     private String audioUrl;
     private String distractorWords;
+    private String wordFormDistractorWords;
     private String synonyms;
     private List<VocabularyExampleInput> exampleSentences;
     private String source;

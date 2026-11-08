@@ -13,4 +13,5 @@ public class VocabularyExampleInput {
     private String sentence;
     private String translation;
     private String audioUrl;
+    private String sourceType;
 }

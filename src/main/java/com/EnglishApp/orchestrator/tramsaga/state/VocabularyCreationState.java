@@ -34,8 +34,11 @@ public class VocabularyCreationState {
     private String dictionaryDefinition;
     private String ipa;
     private String partOfSpeech;
+    private String wordForm;
+    private String wordFormType;
     private String audioUrl;
     private String distractorWords;
+    private String wordFormDistractorWords;
     private String synonyms;
     private String imageUrl;
     private List<VocabularyExampleInput> exampleSentences;
@@ -80,6 +83,8 @@ public class VocabularyCreationState {
             log.error("AI success reply is missing contextual meaning source={}", source);
             throw new IllegalStateException("AI service returned an empty contextual meaning");
         }
+        wordForm = reply.getWordForm();
+        wordFormType = reply.getWordFormType();
         meaningVi = reply.getMeaningVi();
         if (reply.getDefinition() != null && !reply.getDefinition().isBlank()) {
             definition = reply.getDefinition();
@@ -91,6 +96,7 @@ public class VocabularyCreationState {
             exampleSentences = reply.getExampleSentences();
         }
         distractorWords = reply.getDistractorWords();
+        wordFormDistractorWords = reply.getWordFormDistractorWords();
         synonyms = reply.getSynonyms();
         log.info("AI success reply accepted source={} hasDefinition={} exampleCount={}",
                 source, definition != null && !definition.isBlank(),
@@ -118,8 +124,11 @@ public class VocabularyCreationState {
                 .definition(definition)
                 .ipa(ipa)
                 .partOfSpeech(partOfSpeech)
+                .wordForm(wordForm)
+                .wordFormType(wordFormType)
                 .audioUrl(audioUrl)
                 .distractorWords(distractorWords)
+                .wordFormDistractorWords(wordFormDistractorWords)
                 .synonyms(synonyms)
                 .exampleSentences(exampleSentences)
                 .source(source)

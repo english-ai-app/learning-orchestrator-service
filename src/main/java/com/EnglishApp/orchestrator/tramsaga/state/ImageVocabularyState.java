@@ -1,5 +1,6 @@
 package com.EnglishApp.orchestrator.tramsaga.state;
 
+import com.EnglishApp.orchestrator.common.DataUtil;
 import com.EnglishApp.orchestrator.domain.command.AI.DetectImageCommand;
 import com.EnglishApp.orchestrator.domain.command.content.ResolveVocabularyCommand;
 import com.EnglishApp.orchestrator.domain.command.content.RollbackResolveVocabularyCommand;
@@ -55,7 +56,7 @@ public class ImageVocabularyState {
     public DetectImageCommand makeDetectImageCommand() {
         log.info("saga_detect_image_command userId={} source={} fileName={} contentType={} base64Bytes={}",
                 userId,
-                imageUrl == null || imageUrl.isBlank() ? "base64" : "url",
+                DataUtil.isNullOrEmpty(imageUrl) ? "base64" : "url",
                 imageFileName,
                 imageContentType,
                 imageBase64 == null ? 0 : imageBase64.length());

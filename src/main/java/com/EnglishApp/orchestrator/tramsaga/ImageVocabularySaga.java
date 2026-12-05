@@ -1,5 +1,6 @@
 package com.EnglishApp.orchestrator.tramsaga;
 
+import com.EnglishApp.orchestrator.common.DataUtil;
 import com.EnglishApp.orchestrator.domain.dto.ActionType;
 import com.EnglishApp.orchestrator.domain.dto.DetectedLabelDTO;
 import com.EnglishApp.orchestrator.domain.dto.DetectedVocabularyItemDTO;
@@ -125,7 +126,7 @@ public class ImageVocabularySaga implements SimpleSaga<ImageVocabularyState> {
     }
 
     private List<DetectedVocabularyItemDTO> buildItems(List<DetectedLabelDTO> labels, List<VocabularyDTO> vocabularies) {
-        if (labels == null || labels.isEmpty()) {
+        if (DataUtil.isNullOrEmpty(labels)) {
             return List.of();
         }
 

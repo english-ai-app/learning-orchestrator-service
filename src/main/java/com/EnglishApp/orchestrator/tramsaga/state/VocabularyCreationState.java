@@ -79,27 +79,27 @@ public class VocabularyCreationState {
     }
 
     public void onDictionaryMeaningGenerated(GenerateDictionaryMeaningSuccess reply) {
-        if (reply == null || reply.getMeaningVi() == null || reply.getMeaningVi().isBlank()) {
+        if (reply == null || DataUtil.isNullOrEmpty(reply.getMeaningVi())) {
             log.error("AI success reply is missing contextual meaning source={}", source);
             throw new IllegalStateException("AI service returned an empty contextual meaning");
         }
         wordForm = reply.getWordForm();
         wordFormType = reply.getWordFormType();
         meaningVi = reply.getMeaningVi();
-        if (reply.getDefinition() != null && !reply.getDefinition().isBlank()) {
+        if (DataUtil.hasText(reply.getDefinition())) {
             definition = reply.getDefinition();
         }
-        if (reply.getPartOfSpeech() != null && !reply.getPartOfSpeech().isBlank()) {
+        if (DataUtil.hasText(reply.getPartOfSpeech())) {
             partOfSpeech = reply.getPartOfSpeech();
         }
-        if (reply.getExampleSentences() != null && !reply.getExampleSentences().isEmpty()) {
+        if (!DataUtil.isNullOrEmpty(reply.getExampleSentences())) {
             exampleSentences = reply.getExampleSentences();
         }
         distractorWords = reply.getDistractorWords();
         wordFormDistractorWords = reply.getWordFormDistractorWords();
         synonyms = reply.getSynonyms();
         log.info("AI success reply accepted source={} hasDefinition={} exampleCount={}",
-                source, definition != null && !definition.isBlank(),
+                source, DataUtil.hasText(definition),
                 exampleSentences == null ? 0 : exampleSentences.size());
     }
 

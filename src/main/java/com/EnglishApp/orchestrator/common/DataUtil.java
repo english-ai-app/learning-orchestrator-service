@@ -3,7 +3,10 @@ package com.EnglishApp.orchestrator.common;
 import java.util.Collection;
 import java.util.List;
 
-public class DataUtil {
+public final class DataUtil {
+    private DataUtil() {
+    }
+
     public static boolean nullOrEmpty(CharSequence cs) {
         int strLen;
         if (cs == null || (strLen = cs.length()) == 0) {

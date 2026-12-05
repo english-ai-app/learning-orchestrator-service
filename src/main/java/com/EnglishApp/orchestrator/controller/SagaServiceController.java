@@ -1,5 +1,6 @@
 package com.EnglishApp.orchestrator.controller;
 
+import com.EnglishApp.orchestrator.common.DataUtil;
 import com.EnglishApp.orchestrator.api.SagaServiceAPIs;
 import com.EnglishApp.orchestrator.domain.dto.DetectImageResponse;
 import com.EnglishApp.orchestrator.domain.dto.ImageVocabularyDTO;
@@ -39,7 +40,7 @@ public class SagaServiceController implements SagaServiceAPIs {
     public CompletableFuture<DetectImageResponse> detectImage(ImageVocabularyDTO request) {
         log.info("saga_api_detect_image_request userId={} source={} fileName={} contentType={} base64Bytes={}",
                 request.getUserId(),
-                request.getImageUrl() == null || request.getImageUrl().isBlank() ? "base64" : "url",
+                DataUtil.isNullOrEmpty(request.getImageUrl()) ? "base64" : "url",
                 request.getImageFileName(),
                 request.getImageContentType(),
                 request.getImageBase64() == null ? 0 : request.getImageBase64().length());
@@ -60,7 +61,7 @@ public class SagaServiceController implements SagaServiceAPIs {
     private ActionUserDTO parseActionUser(String actionUserHeader) {
         try {
             ActionUserDTO actionUser = objectMapper.readValue(actionUserHeader, ActionUserDTO.class);
-            if (actionUser.id() == null || actionUser.username() == null || actionUser.username().isBlank()) {
+            if (actionUser.id() == null || DataUtil.isNullOrEmpty(actionUser.username())) {
                 throw new IllegalArgumentException("Authenticated actor must include id and username");
             }
             return actionUser;

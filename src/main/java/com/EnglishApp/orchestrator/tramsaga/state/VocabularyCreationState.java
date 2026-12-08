@@ -1,6 +1,7 @@
 package com.EnglishApp.orchestrator.tramsaga.state;
 
 import com.EnglishApp.orchestrator.common.DataUtil;
+import com.EnglishApp.orchestrator.common.Const;
 import com.EnglishApp.orchestrator.domain.command.content.CreateVocabularyCommand;
 import com.EnglishApp.orchestrator.domain.command.content.RollbackCreateVocabularyCommand;
 import com.EnglishApp.orchestrator.domain.command.AI.GenerateDictionaryMeaningCommand;
@@ -62,8 +63,17 @@ public class VocabularyCreationState {
         imageUrl = request.getImageUrl();
         exampleSentences = request.getExampleSentences();
         source = request.getSource();
+        if (Const.TRANSLATION_SOURCE.equalsIgnoreCase(DataUtil.trimToEmpty(source))) {
+            source = Const.TRANSLATION_SOURCE;
+            wordForm = request.getWordForm();
+            wordFormType = request.getWordFormType();
+        }
         actionUser = request.getActionUser();
         collectionId = request.getCollectionId();
+    }
+
+    public boolean requiresAiGeneration() {
+        return !Const.TRANSLATION_SOURCE.equals(source);
     }
 
     public GenerateDictionaryMeaningCommand makeGenerateDictionaryMeaningCommand() {

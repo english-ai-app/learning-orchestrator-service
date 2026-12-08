@@ -4,6 +4,7 @@ import com.EnglishApp.orchestrator.domain.dto.ActionType;
 import com.EnglishApp.orchestrator.domain.dto.CreateVocabularyRequest;
 import com.EnglishApp.orchestrator.domain.dto.CreateVocabularyResponse;
 import com.EnglishApp.orchestrator.service.VocabularyCreationService;
+import com.EnglishApp.orchestrator.service.TranslationVocabularyValidator;
 import com.EnglishApp.orchestrator.tramsaga.SagaCompletableTable;
 import com.EnglishApp.orchestrator.tramsaga.state.VocabularyCreationState;
 import com.EnglishApp.orchestrator.tramsaga.VocabularyCreationSaga;
@@ -22,12 +23,20 @@ public class VocabularyCreationServiceImpl implements VocabularyCreationService 
     private final VocabularyCreationSaga vocabularyCreationSaga;
     private final SagaInstanceFactory sagaInstanceFactory;
     private final SagaCompletableTable completableTable;
+    private final TranslationVocabularyValidator translationValidator;
 
     @Override
     public CompletableFuture<CreateVocabularyResponse> create(CreateVocabularyRequest request) {
+        VocabularyCreationState state = new VocabularyCreationState(request);
+        if (!state.requiresAiGeneration()) {
+            translationValidator.validate(request);
+            state.setDistractorWords(String.join(", ", request.getDistractorWords()));
+            state.setWordFormDistractorWords(String.join(", ", request.getWordFormDistractorWords()));
+            state.setSynonyms(String.join(", ", request.getSynonyms()));
+        }
         CompletableFuture<CreateVocabularyResponse> future = new CompletableFuture<>();
         try {
-            SagaInstance saga = sagaInstanceFactory.create(vocabularyCreationSaga, new VocabularyCreationState(request));
+            SagaInstance saga = sagaInstanceFactory.create(vocabularyCreationSaga, state);
             completableTable.put(ActionType.VOCABULARY, saga.getId(), future);
             future.whenComplete((ignored, error) -> completableTable.remove(ActionType.VOCABULARY, saga.getId()));
             log.info("Vocabulary creation saga started sagaId={} source={} userId={} collectionId={}",

@@ -28,7 +28,8 @@ public class VocabularyCreationSaga implements SimpleSaga<VocabularyCreationStat
                                 SagaCompletableTable completableTable) {
         this.completableTable = completableTable;
         definition = step()
-                .invokeParticipant(ai.generateDictionaryMeaning, VocabularyCreationState::makeGenerateDictionaryMeaningCommand)
+                .invokeParticipant(VocabularyCreationState::requiresAiGeneration,
+                        ai.generateDictionaryMeaning, VocabularyCreationState::makeGenerateDictionaryMeaningCommand)
                 .onReply(GenerateDictionaryMeaningSuccess.class, VocabularyCreationState::onDictionaryMeaningGenerated)
                 .onReply(GenerateDictionaryMeaningFail.class, VocabularyCreationState::onDictionaryMeaningGenerationFailed)
                 .step()

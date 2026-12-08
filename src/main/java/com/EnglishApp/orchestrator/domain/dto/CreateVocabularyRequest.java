@@ -21,6 +21,11 @@ public class CreateVocabularyRequest {
     private String dictionaryDefinition;
     private String ipa;
     private String partOfSpeech;
+    private String wordForm;
+    private String wordFormType;
+    private List<String> distractorWords;
+    private List<String> wordFormDistractorWords;
+    private List<String> synonyms;
     private String audioUrl;
     private String imageUrl;
     @NotNull

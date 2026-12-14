@@ -46,6 +46,7 @@ public class VocabularyCreationState {
     private String source;
     private ActionUserDTO actionUser;
     private Long collectionId;
+    private List<Long> collectionIds;
     private Long wordId;
     private Long userVocabularyId;
     private String errorCode;
@@ -70,6 +71,7 @@ public class VocabularyCreationState {
         }
         actionUser = request.getActionUser();
         collectionId = request.getCollectionId();
+        collectionIds = request.getCollectionIds();
     }
 
     public boolean requiresAiGeneration() {
@@ -94,6 +96,9 @@ public class VocabularyCreationState {
             throw new IllegalStateException("AI service returned an empty contextual meaning");
         }
         wordForm = reply.getWordForm();
+        if (DataUtil.hasText(reply.getIpa())) {
+            ipa = reply.getIpa();
+        }
         wordFormType = reply.getWordFormType();
         meaningVi = reply.getMeaningVi();
         if (DataUtil.hasText(reply.getDefinition())) {
@@ -154,7 +159,7 @@ public class VocabularyCreationState {
         log.info("Dispatching create-user-vocabulary command source={} userId={} wordId={} collectionId={}",
                 source, userId, wordId, collectionId);
         return CreateUserVocabularyCommand.builder().userId(userId).wordId(wordId).collectionId(collectionId)
-                .source(source).imageUrl(imageUrl).build();
+                .collectionIds(collectionIds).source(source).imageUrl(imageUrl).build();
     }
 
     public RollbackCreateUserVocabularyCommand rollbackLearning() {

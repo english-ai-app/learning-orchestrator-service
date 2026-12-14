@@ -36,6 +36,9 @@ public class SagaServiceController implements SagaServiceAPIs {
     @Value("${orchestrator.saga.response-timeout:30000}")
     private int timeout;
 
+    @Value("${orchestrator.saga.vocabulary-response-timeout}")
+    private int vocabularyTimeout;
+
     @Override
     public CompletableFuture<DetectImageResponse> detectImage(ImageVocabularyDTO request) {
         log.info("saga_api_detect_image_request userId={} source={} fileName={} contentType={} base64Bytes={}",
@@ -55,7 +58,7 @@ public class SagaServiceController implements SagaServiceAPIs {
         ActionUserDTO actionUser = parseActionUser(actionUserHeader);
         request.setActionUser(actionUser);
         request.setUserId(actionUser.id());
-        return vocabularyCreationService.create(request).orTimeout(timeout, MILLISECONDS);
+        return vocabularyCreationService.create(request).orTimeout(vocabularyTimeout, MILLISECONDS);
     }
 
     private ActionUserDTO parseActionUser(String actionUserHeader) {

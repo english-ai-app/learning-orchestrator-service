@@ -7,7 +7,7 @@ spring:
 
   mvc:
     async:
-      request-timeout: 30000
+      request-timeout: ${orchestrator.saga.vocabulary-response-timeout}
 
   datasource:
     url: jdbc:mysql://localhost:3306/learning_orchestrator
@@ -48,3 +48,4 @@ eventuate:
 orchestrator:
   saga:
     response-timeout: 30000
+    vocabulary-response-timeout: ${VOCABULARY_SAGA_RESPONSE_TIMEOUT_MS:180000}

@@ -17,6 +17,7 @@ import java.util.List;
 @Builder
 public class GenerateDictionaryMeaningSuccess implements Serializable {
     private String meaningVi;
+    private String ipa;
     private String definition;
     private String partOfSpeech;
     private String wordForm;

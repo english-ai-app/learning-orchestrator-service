@@ -17,7 +17,9 @@ POST /saga/image-vocabulary
 | Detect image | `ai-participant-service` | `DetectImageCommand` | `DetectImageSuccess` | `DetectImageFail` |
 | Resolve vocabulary | `content-service` | `ResolveVocabularyCommand` | `ResolveVocabularySuccess` | `ResolveVocabularyFail` |
 
-`learning-service` is temporarily disabled. Re-enable the `AddUserVocabularyCommand` step only when the user chooses to save vocabulary.
+Luồng nhận diện chỉ xem trước, chưa lưu vào kho từ của người dùng. Khi người dùng chọn lưu,
+app gọi `POST /saga/vocabulary` với `source: "IMAGE"` và dùng `VocabularyCreationSaga` hiện có.
+Xem [luồng lưu từ nhận diện](image-vocabulary-save.md).
 
 Completion events are published to `complete-learning-orchestrator`.
 

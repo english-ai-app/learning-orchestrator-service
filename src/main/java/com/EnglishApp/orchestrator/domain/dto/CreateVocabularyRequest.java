@@ -2,6 +2,7 @@ package com.EnglishApp.orchestrator.domain.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -34,5 +35,6 @@ public class CreateVocabularyRequest {
     private String source;
     @NotNull(message = "collectionId is required")
     private Long collectionId;
+    private List<@NotNull @Positive Long> collectionIds;
     private ActionUserDTO actionUser;
 }

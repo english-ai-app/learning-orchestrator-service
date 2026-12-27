@@ -1,0 +1,19 @@
+name: CI/CD
+
+# Bản cuối: thêm nhánh main vào hai danh sách branches bên dưới.
+on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [dev]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  service:
+    uses: english-ai-app/deploy/.github/workflows/service.yml@main
+    with:
+      service: learning-orchestrator-service
+    secrets: inherit

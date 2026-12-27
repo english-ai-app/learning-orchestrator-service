@@ -7,7 +7,11 @@ spring:
 eventuatelocal:
   kafka:
     bootstrap:
-      servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+      servers: kafka:29092
+  zookeeper:
+    connection:
+      string: zookeeper:2181
+
 eventuate:
   local:
     kafka:
